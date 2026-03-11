@@ -3,8 +3,8 @@
     <img src=".github/trellis-banner.png" width="600" alt="Trellis">
   </a>
   <p>
-    This skill is built with <a href="https://github.com/mindfold-ai/Trellis"><b>Trellis</b></a> — an all-in-one AI framework & toolkit for Claude Code, Cursor & iFlow.<br>
-    <a href="https://github.com/mindfold-ai/Trellis">Try it out here</a>
+    本 Skill 基于 <a href="https://github.com/mindfold-ai/Trellis"><b>Trellis</b></a> 构建 — Claude Code、Cursor 与 iFlow 的一体化 AI 框架与工具集。<br>
+    <a href="https://github.com/mindfold-ai/Trellis">查看详情</a>
   </p>
 </div>
 
@@ -13,129 +13,129 @@
 # xhs-content
 
 [![license](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Discord](https://img.shields.io/discord/tWcCZ3aRHc?label=Discord&logo=discord&logoColor=white)](https://discord.gg/tjCB6tVPAm)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/tWcCZ3aRHc)
 
-**English** | [中文](./README.zh-CN.md)
+[English](./README.en.md) | **中文**
 
-Claude Code Skill for XiaoHongShu (小红书) topic research and content generation. Collects trending notes, generates analysis reports, and produces XHS-style drafts — all from a single keyword.
+小红书选题调研 + 内容生成 Claude Code Skill。输入一个关键词，自动采集热门笔记、生成分析报告、产出小红书风格草稿。
 
-## What it does
+## 功能
 
-`/xhs-content [keyword]` runs a 3-step pipeline:
+`/xhs-content [关键词]` 执行三步流水线：
 
 ```
-Collect → Analyze → Generate
+采集 → 分析 → 生成
 ```
 
-| Step | What it does |
-|------|-------------|
-| **Collect** | Search XHS for keyword, fetch full detail (body, tags, engagement) for top posts |
-| **Analyze** | Generate topic report: trends overview, content angle clustering, top post summaries, differentiation suggestions |
-| **Generate** | Produce 1–3 XHS-style note drafts following platform-native writing conventions |
+| 步骤 | 说明 |
+|------|------|
+| **采集** | 搜索小红书关键词，获取 Top 帖子的完整正文、标签、互动数据 |
+| **分析** | 生成选题报告：热度概览、角度分类、Top 笔记摘要、差异化建议 |
+| **生成** | 产出 1–3 篇符合小红书原生风格的笔记草稿 |
 
-Output: `sources.jsonl` + `report.md` + `drafts.md` saved to `./data/<date>-<keyword>/`.
+输出：`sources.jsonl` + `report.md` + `drafts.md`，保存到 `./data/<日期>-<关键词>/`。
 
-## How is this different from xhs-cli?
+## 和 xhs-cli 有什么区别？
 
-This skill is built on top of [xhs-cli](https://github.com/jackwener/xhs-cli) and adds an AI-powered content workflow:
+本 Skill 基于 [xhs-cli](https://github.com/jackwener/xhs-cli) 构建，在此之上增加了 AI 驱动的内容工作流：
 
 | | xhs-cli | xhs-content |
 |---|---------|-------------|
-| **Search** | Returns card-level data (title + likes) | Search + per-post `read` for full body, tags, timestamps, location |
-| **Analysis** | None — raw JSON output | Auto-generated topic report with trend overview, angle clustering, and gap analysis |
-| **Content** | None | Generates platform-native XHS note drafts with style rules |
-| **Storage** | One-shot stdout | Structured archive: JSONL + Markdown per keyword per date |
-| **Workflow** | Manual CLI commands | One keyword triggers the entire pipeline |
+| **搜索** | 返回卡片级数据（标题 + 点赞） | 搜索 + 逐条 read 获取完整正文、标签、时间戳、IP 地区 |
+| **分析** | 无 — 原始 JSON 输出 | 自动生成选题报告：趋势概览、角度聚类、空白机会分析 |
+| **创作** | 无 | 生成符合小红书原生风格的笔记草稿 |
+| **存储** | 一次性 stdout | 按关键词+日期结构化存档：JSONL + Markdown |
+| **工作流** | 手动敲 CLI 命令 | 一个关键词触发整条流水线 |
 
-In short: **xhs-cli is the wrench, this skill is the assembly line.**
+简单说：**xhs-cli 是扳手，本 Skill 是自动化流水线。**
 
-## Prerequisites
+## 前置依赖
 
-| Dependency | Purpose | Install |
-|------------|---------|---------|
-| [Claude Code](https://claude.ai/claude-code) | Runtime | [docs](https://docs.anthropic.com/en/docs/claude-code) |
-| [xhs-cli](https://github.com/jackwener/xhs-cli) | XHS data collection | `pipx install xhs-cli` |
-| Python 3.8+ | Run collection script | pre-installed on most systems |
+| 依赖 | 用途 | 安装 |
+|------|------|------|
+| [Claude Code](https://claude.ai/claude-code) | 运行环境 | [文档](https://docs.anthropic.com/en/docs/claude-code) |
+| [xhs-cli](https://github.com/jackwener/xhs-cli) | 小红书数据采集 | `pipx install xhs-cli` |
+| Python 3.8+ | 运行采集脚本 | 大多数系统已预装 |
 
-### First-time setup
+### 首次配置
 
 ```bash
-# Install xhs-cli
+# 安装 xhs-cli
 pipx install xhs-cli
 
-# Login (QR code, cookie, or auto-extract from Chrome)
+# 登录（二维码 / cookie / 自动从 Chrome 提取）
 xhs login
 ```
 
-## Install
+## 安装
 
-### Option A: One-line install
+### 方式 A：一行安装
 
 ```bash
 git clone https://github.com/mindfold-ai/xhs-content.git ~/.claude/skills/xhs-content
 ```
 
-### Option B: Manual
+### 方式 B：手动
 
 ```bash
-# Clone to any location
+# 克隆到任意位置
 git clone https://github.com/mindfold-ai/xhs-content.git
 
-# Symlink into your skills directory
+# 软链接到 skills 目录
 ln -s $(pwd)/xhs-content ~/.claude/skills/xhs-content
 ```
 
-## Usage
+## 使用
 
-### As a Claude Code Skill (recommended)
+### 作为 Claude Code Skill（推荐）
 
-Just tell Claude:
+直接告诉 Claude：
 
 ```
 > 帮我调研一下小红书上 "AI 桌宠" 的热门内容，然后生成几篇笔记草稿
 ```
 
-Or use the skill trigger directly:
+或直接触发 Skill：
 
 ```
 > /xhs-content AI 桌宠
 ```
 
-Claude will automatically:
-1. Run the collection script
-2. Read the JSONL and generate a topic report
-3. Generate XHS-style note drafts
+Claude 会自动：
+1. 运行采集脚本
+2. 读取 JSONL 生成选题报告
+3. 生成小红书风格笔记草稿
 
-### Standalone script
+### 独立脚本
 
 ```bash
-# Collect posts for a keyword (outputs JSON to stdout)
+# 采集关键词帖子（JSON 输出到 stdout）
 python3 scripts/xhs-search.py --keyword "AI agents" --limit 30
 
-# Collect with smaller limit
+# 少量采集
 python3 scripts/xhs-search.py --keyword "Claude" --limit 10
 ```
 
-## Output format
+## 输出格式
 
-Each run creates a directory: `data/<YYYY-MM-DD>-<keyword>/`
+每次运行创建目录：`data/<YYYY-MM-DD>-<关键词>/`
 
 ```
 data/2026-03-11-AI桌宠/
-├── sources.jsonl    # One JSON object per line, raw collected data
-├── report.md        # Topic research report (generated by Claude)
-└── drafts.md        # XHS-style note drafts (generated by Claude)
+├── sources.jsonl    # 每行一条 JSON，原始采集数据
+├── report.md        # 选题报告（Claude 生成）
+└── drafts.md        # 小红书风格笔记草稿（Claude 生成）
 ```
 
-### JSONL schema
+### JSONL 字段
 
 ```json
 {
   "source_platform": "xhs",
   "url": "https://www.xiaohongshu.com/explore/...",
   "title": "把oc做成ai桌宠？",
-  "text": "Full post body text...",
-  "author": "username",
+  "text": "完整正文...",
+  "author": "用户名",
   "likes": 9529,
   "favorites": 3536,
   "comments": 523,
@@ -147,52 +147,52 @@ data/2026-03-11-AI桌宠/
 }
 ```
 
-## Architecture
+## 架构
 
 ```
 xhs-content skill
      │
-     ├── scripts/xhs-search.py     ← Python wrapper
+     ├── scripts/xhs-search.py     ← Python 封装
      │        │
-     │        ├── xhs search <kw> --json    ← card-level data (title, likes)
-     │        └── xhs read <id> --json      ← full detail (body, tags, time)
+     │        ├── xhs search <kw> --json    ← 卡片数据（标题、点赞）
+     │        └── xhs read <id> --json      ← 完整详情（正文、标签、时间）
      │                 │
-     │                 └── xhs-cli (camoufox browser)
+     │                 └── xhs-cli（camoufox 浏览器）
      │                          │
      │                          └── window.__INITIAL_STATE__
      │
-     ├── references/prompt.md       ← XHS writing style rules
+     ├── references/prompt.md       ← 小红书写作风格规则
      │
-     └── Claude (analysis + generation)
+     └── Claude（分析 + 生成）
               │
-              ├── report.md         ← Topic research report
-              └── drafts.md         ← XHS-style note drafts
+              ├── report.md         ← 选题报告
+              └── drafts.md         ← 小红书风格笔记草稿
 ```
 
-## XHS writing style
+## 小红书写作风格
 
-The generation prompt enforces XHS-native conventions:
+生成 prompt 强制执行小红书原生写作规范：
 
-**DO:**
-- Emoji + catchy titles (under 15 chars)
-- First person, like sharing with a friend
-- XHS native language: 亲测, 踩坑, 安利, 绝绝子
-- "Dry goods" structure: steps, lists, comparisons
-- 3–5 relevant hashtags
+**DO：**
+- emoji + 吸睛短标题（15 字以内）
+- 第一人称，像和朋友分享经验
+- 小红书原生用语：亲测、踩坑、安利、绝绝子
+- 干货结构：步骤、清单、对比
+- 结尾 3–5 个相关话题标签
 
-**DON'T:**
-- No corporate jargon: 赋能, 驱动, 赛道, 底层逻辑
-- No "首先…其次…最后" three-part formula
-- No em dashes (——) for explanations
-- No "总结一下" closing clichés
-- Under 800 characters per note
+**DON'T：**
+- 不用企业腔：赋能、驱动、赛道、底层逻辑
+- 不用「首先…其次…最后」三段式
+- 不用破折号（——）做解释
+- 不用「总结一下」收尾套话
+- 单篇不超过 800 字
 
-## Notes
+## 注意事项
 
-- xhs-cli uses [camoufox](https://github.com/daijro/camoufox) (anti-fingerprint Firefox) — first run downloads ~300MB browser engine.
-- Cookies are stored at `~/.xhs-cli/cookies.json` (permission `0600`).
-- The script fetches full detail for the top 10 posts by engagement. Remaining posts have card-level data only (title + likes, no body text).
-- XHS actively combats scraping — sessions may expire. Re-run `xhs login` if you get auth errors.
+- xhs-cli 使用 [camoufox](https://github.com/daijro/camoufox)（反指纹 Firefox）— 首次运行需下载 ~300MB 浏览器引擎。
+- Cookie 存储在 `~/.xhs-cli/cookies.json`（权限 `0600`）。
+- 脚本对互动量 Top 10 帖子获取完整详情，其余帖子仅有卡片级数据（标题 + 点赞，无正文）。
+- 小红书持续加强反爬 — 会话可能过期，遇到认证错误时重新运行 `xhs login`。
 
 ## License
 
