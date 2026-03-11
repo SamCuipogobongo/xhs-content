@@ -13,7 +13,7 @@
 # xhs-content
 
 [![license](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Discord](https://img.shields.io/discord/1338058872492eback?label=Discord&logo=discord&logoColor=white)](https://discord.gg/tjCB6tVPAm)
+[![Discord](https://img.shields.io/discord/tWcCZ3aRHc?label=Discord&logo=discord&logoColor=white)](https://discord.gg/tjCB6tVPAm)
 
 [English](./README.md) | **中文**
 
@@ -72,14 +72,14 @@ xhs login
 ### 方式 A：一行安装
 
 ```bash
-git clone https://github.com/SamCuipogobongo/xhs-content.git ~/.claude/skills/xhs-content
+git clone https://github.com/mindfold-ai/xhs-content.git ~/.claude/skills/xhs-content
 ```
 
 ### 方式 B：手动
 
 ```bash
 # 克隆到任意位置
-git clone https://github.com/SamCuipogobongo/xhs-content.git
+git clone https://github.com/mindfold-ai/xhs-content.git
 
 # 软链接到 skills 目录
 ln -s $(pwd)/xhs-content ~/.claude/skills/xhs-content

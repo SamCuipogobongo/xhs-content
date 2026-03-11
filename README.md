@@ -13,7 +13,7 @@
 # xhs-content
 
 [![license](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Discord](https://img.shields.io/discord/1338058872492eback?label=Discord&logo=discord&logoColor=white)](https://discord.gg/tjCB6tVPAm)
+[![Discord](https://img.shields.io/discord/tWcCZ3aRHc?label=Discord&logo=discord&logoColor=white)](https://discord.gg/tjCB6tVPAm)
 
 **English** | [中文](./README.zh-CN.md)
 
@@ -72,14 +72,14 @@ xhs login
 ### Option A: One-line install
 
 ```bash
-git clone https://github.com/SamCuipogobongo/xhs-content.git ~/.claude/skills/xhs-content
+git clone https://github.com/mindfold-ai/xhs-content.git ~/.claude/skills/xhs-content
 ```
 
 ### Option B: Manual
 
 ```bash
 # Clone to any location
-git clone https://github.com/SamCuipogobongo/xhs-content.git
+git clone https://github.com/mindfold-ai/xhs-content.git
 
 # Symlink into your skills directory
 ln -s $(pwd)/xhs-content ~/.claude/skills/xhs-content
